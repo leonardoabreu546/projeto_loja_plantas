@@ -5,6 +5,7 @@ services:
     dockerfilePath: ./Dockerfile
     plan: free
     region: frankfurt
+    healthCheckPath: /health
     envVars:
       - key: APP_NAME
         value: Loja de Plantas
@@ -13,34 +14,50 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_URL
-        value: https://lojadeplantas.onrender.com
+        sync: false
       - key: APP_KEY
-        generateValue: true
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: APP_LOCALE
+        value: pt
+      - key: APP_FALLBACK_LOCALE
+        value: pt
       # Database (MySQL - Aiven.io)
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
         sync: false
       - key: DB_PORT
-        value: "3306"
+        sync: false
       - key: DB_DATABASE
         sync: false
       - key: DB_USERNAME
         sync: false
       - key: DB_PASSWORD
         sync: false
+      - key: DB_SSL_MODE
+        value: "true"
       - key: SESSION_DRIVER
-        value: database
+        value: file
+      - key: SESSION_LIFETIME
+        value: "120"
+      - key: SESSION_ENCRYPT
+        value: "false"
+      - key: SESSION_PATH
+        value: "/"
+      - key: SESSION_DOMAIN
+        sync: false
       - key: CACHE_STORE
         value: database
       - key: QUEUE_CONNECTION
         value: database
       - key: MAIL_MAILER
-        value: smtp
+        value: log
       - key: MAIL_HOST
         sync: false
       - key: MAIL_PORT
-        value: "587"
+        sync: false
       - key: MAIL_USERNAME
         sync: false
       - key: MAIL_PASSWORD
@@ -51,6 +68,8 @@ services:
         value: geral@lojadeplantas.pt
       - key: MAIL_FROM_NAME
         value: Loja de Plantas
+      - key: MAIL_SCHEME
+        sync: false
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
@@ -61,4 +80,3 @@ services:
         value: "true"
     buildCommand: ""
     startCommand: ""
-healthCheckPath: /health

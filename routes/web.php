@@ -1,9 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoriaController;
-use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactoController;
-use App\Http\Controllers\CartController;
 use App\Http\Controllers\PlantaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -20,9 +18,14 @@ Route::get('/categorias/{categoria}', [CategoriaController::class, 'show'])->nam
 Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
 
-// Checkout e Carrinho
-Route::get('/checkout/{planta}', [CheckoutController::class, 'create'])->name('checkout.create');
-Route::post('/carrinho/adicionar/{planta}', [CartController::class, 'add'])->name('cart.add');
+// Comprar / Carrinho (apenas mensagem de sucesso)
+Route::post('/comprar/{planta}', function (\App\Models\Planta $planta) {
+    return back()->with('sucesso', 'Compra efetuada com sucesso!');
+})->name('comprar');
+
+Route::post('/carrinho/adicionar/{planta}', function (\App\Models\Planta $planta) {
+    return back()->with('sucesso', 'Pedido adicionado ao carrinho!');
+})->name('carrinho.adicionar');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

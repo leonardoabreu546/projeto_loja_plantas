@@ -13,6 +13,19 @@
             <p class="mt-6 leading-7 text-gray-700">{{ $planta->descricao }}</p>
             <p class="mt-6 text-2xl font-bold text-green-800">{{ number_format((float) $planta->preco, 2, ',', '.') }} €</p>
             <p class="mt-2 text-sm text-gray-600">Stock disponível: {{ $planta->stock }}</p>
+
+            <div class="mt-6 flex gap-4">
+                <a href="{{ route('checkout.create', $planta) }}"
+                   class="flex-1 rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
+                    Comprar
+                </a>
+                @if ($planta->stock > 1)
+                    <a href="{{ route('cart.add', $planta) }}"
+                       class="flex-1 rounded-lg border-2 border-green-700 py-3 px-6 text-center font-semibold text-green-700 hover:bg-green-50 transition-colors">
+                        Adicionar ao carrinho
+                    </a>
+                @endif
+            </div>
         </div>
     </article>
 @endsection

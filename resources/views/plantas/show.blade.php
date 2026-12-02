@@ -14,22 +14,24 @@
             <p class="mt-6 text-2xl font-bold text-green-800">{{ number_format((float) $planta->preco, 2, ',', '.') }} €</p>
             <p class="mt-2 text-sm text-gray-600">Stock disponível: {{ $planta->stock }}</p>
 
-            <div class="mt-6 flex gap-4">
-                <button type="button"
-                        data-action="comprar"
-                        data-planta-id="{{ $planta->id }}"
-                        class="flex-1 rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
-                    Comprar
-                </button>
-                @if ($planta->stock > 1)
+            @unless(auth()->check() && auth()->user()->is_admin)
+                <div class="mt-6 flex gap-4">
                     <button type="button"
-                            data-action="carrinho"
+                            data-action="comprar"
                             data-planta-id="{{ $planta->id }}"
-                            class="flex-1 rounded-lg border-2 border-green-700 py-3 px-6 text-center font-semibold text-green-700 hover:bg-green-50 transition-colors">
-                        Adicionar ao carrinho
+                            class="flex-1 rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
+                        Comprar
                     </button>
-                @endif
-            </div>
+                    @if ($planta->stock > 1)
+                        <button type="button"
+                                data-action="carrinho"
+                                data-planta-id="{{ $planta->id }}"
+                                class="flex-1 rounded-lg border-2 border-green-700 py-3 px-6 text-center font-semibold text-green-700 hover:bg-green-50 transition-colors">
+                            Adicionar ao carrinho
+                        </button>
+                    @endif
+                </div>
+            @endunless
         </div>
     </article>
 @endsection

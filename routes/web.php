@@ -18,12 +18,18 @@ Route::get('/categorias/{categoria}', [CategoriaController::class, 'show'])->nam
 Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
 
-// Comprar / Carrinho (apenas mensagem de sucesso)
-Route::post('/comprar/{planta}', function (\App\Models\Planta $planta) {
+// Comprar / Carrinho (AJAX - sem redirect, retorna JSON)
+Route::post('/comprar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
+    if ($request->expectsJson()) {
+        return response()->json(['sucesso' => true, 'mensagem' => 'Compra efetuada com sucesso!']);
+    }
     return back()->with('sucesso', 'Compra efetuada com sucesso!');
 })->name('comprar');
 
-Route::post('/carrinho/adicionar/{planta}', function (\App\Models\Planta $planta) {
+Route::post('/carrinho/adicionar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
+    if ($request->expectsJson()) {
+        return response()->json(['sucesso' => true, 'mensagem' => 'Pedido adicionado ao carrinho!']);
+    }
     return back()->with('sucesso', 'Pedido adicionado ao carrinho!');
 })->name('carrinho.adicionar');
 

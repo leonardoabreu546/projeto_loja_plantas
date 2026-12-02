@@ -15,23 +15,77 @@
             <p class="mt-2 text-sm text-gray-600">Stock disponível: {{ $planta->stock }}</p>
 
             <div class="mt-6 flex gap-4">
-                <form method="POST" action="{{ route('comprar', $planta) }}" class="flex-1">
-                    @csrf
-                    <button type="submit"
-                            class="w-full rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
-                        Comprar
-                    </button>
-                </form>
+                <button type="button"
+                        data-action="comprar"
+                        data-planta-id="{{ $planta->id }}"
+                        class="flex-1 rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
+                    Comprar
+                </button>
                 @if ($planta->stock > 1)
-                    <form method="POST" action="{{ route('carrinho.adicionar', $planta) }}" class="flex-1">
-                        @csrf
-                        <button type="submit"
-                                class="w-full rounded-lg border-2 border-green-700 py-3 px-6 text-center font-semibold text-green-700 hover:bg-green-50 transition-colors">
-                            Adicionar ao carrinho
-                        </button>
-                    </form>
+                    <button type="button"
+                            data-action="carrinho"
+                            data-planta-id="{{ $planta->id }}"
+                            class="flex-1 rounded-lg border-2 border-green-700 py-3 px-6 text-center font-semibold text-green-700 hover:bg-green-50 transition-colors">
+                        Adicionar ao carrinho
+                    </button>
                 @endif
             </div>
         </div>
     </article>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-action]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const action = this.dataset.action;
+                const plantaId = this.dataset.plantaId;
+                const url = action === 'comprar'
+                    ? '/comprar/' + plantaId
+                    : '/carrinho/adicionar/' + plantaId;
+                const mensagem = action === 'comprar'
+                    ? 'Compra efetuada com sucesso!'
+                    : 'Pedido adicionado ao carrinho!';
+
+                this.disabled = true;
+                this.innerText = 'A processar...';
+
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.sucesso) {
+                        showToast(data.mensagem || mensagem, 'success');
+                    } else {
+                        showToast(data.mensagem || 'Erro ao processar', 'error');
+                    }
+                })
+                .catch(() => showToast('Erro de ligação', 'error'))
+                .finally(() => {
+                    this.disabled = false;
+                    this.innerText = action === 'comprar' ? 'Comprar' : 'Adicionar ao carrinho';
+                });
+            });
+        });
+
+        function showToast(msg, type) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg text-white font-medium transition-opacity duration-300 ' +
+                (type === 'success' ? 'bg-green-600' : 'bg-red-600');
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    });
+</script>
+@endpush

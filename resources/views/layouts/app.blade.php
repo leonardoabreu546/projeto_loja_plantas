@@ -38,5 +38,6 @@
                 @yield('content')
             @endisset
         </main>
+        @stack('scripts')
     </body>
 </html>

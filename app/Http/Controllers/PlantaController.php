@@ -85,10 +85,10 @@ class PlantaController extends Controller
             'imagem' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
-
-        if (! $imagemUrl) {
-            return back()->withErrors(['imagem' => 'Erro ao enviar imagem. Tente novamente.'])
+        try {
+            $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
+        } catch (\RuntimeException $e) {
+            return back()->withErrors(['imagem' => $e->getMessage()])
                 ->withInput();
         }
 
@@ -121,10 +121,10 @@ class PlantaController extends Controller
         ]);
 
         if ($request->hasFile('imagem')) {
-            $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
-
-            if (! $imagemUrl) {
-                return back()->withErrors(['imagem' => 'Erro ao enviar imagem. Tente novamente.'])
+            try {
+                $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
+            } catch (\RuntimeException $e) {
+                return back()->withErrors(['imagem' => $e->getMessage()])
                     ->withInput();
             }
 

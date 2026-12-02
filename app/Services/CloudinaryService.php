@@ -61,11 +61,12 @@ class CloudinaryService
         $this->configured = true;
     }
 
-    public function upload(UploadedFile $file, string $folder = 'plantas'): ?string
+    public function upload(UploadedFile $file, string $folder = 'plantas'): string
     {
         if (! $this->configured) {
-            Log::warning('Cloudinary not configured, skipping upload');
-            return null;
+            $msg = 'Cloudinary não configurado. Verifique CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET no Render.';
+            Log::error($msg);
+            throw new \RuntimeException($msg);
         }
 
         try {
@@ -81,25 +82,25 @@ class CloudinaryService
             );
 
             Log::info('Cloudinary upload success', ['url' => $result['secure_url'] ?? 'none']);
-            return $result['secure_url'] ?? null;
+            return $result['secure_url'] ?? throw new \RuntimeException('Cloudinary não retornou URL');
         } catch (\Throwable $e) {
-            Log::error('Cloudinary upload failed: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
-            return null;
+            $msg = 'Falha no upload Cloudinary: ' . $e->getMessage();
+            Log::error($msg, ['trace' => $e->getTraceAsString()]);
+            throw new \RuntimeException($msg, 0, $e);
         }
     }
 
-    public function delete(string $publicId): bool
+    public function delete(string $publicId): void
     {
         if (! $this->configured) {
-            return false;
+            throw new \RuntimeException('Cloudinary não configurado');
         }
 
         try {
             $this->cloudinary->uploadApi()->destroy($publicId);
-            return true;
         } catch (\Throwable $e) {
-            Log::error('Cloudinary delete failed: ' . $e->getMessage());
-            return false;
+            Log::error('Cloudinary delete failed: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
+            throw new \RuntimeException('Falha ao apagar imagem: ' . $e->getMessage(), 0, $e);
         }
     }
 

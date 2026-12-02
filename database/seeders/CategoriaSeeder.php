@@ -18,10 +18,5 @@ class CategoriaSeeder extends Seeder
             ['nome' => 'Plantas de exterior'],
             ['descricao' => 'Plantas que se desenvolvem bem em jardins, varandas e terraços.']
         );
-
-        Categoria::firstOrCreate(
-            ['nome' => 'Suculentas'],
-            ['descricao' => 'Plantas resistentes que precisam de pouca água.']
-        );
     }
 }

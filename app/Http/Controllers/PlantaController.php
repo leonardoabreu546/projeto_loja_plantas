@@ -85,12 +85,7 @@ class PlantaController extends Controller
             'imagem' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        try {
-            $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
-        } catch (\RuntimeException $e) {
-            return back()->withErrors(['imagem' => $e->getMessage()])
-                ->withInput();
-        }
+        $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
 
         $validado['imagem_url'] = $imagemUrl;
         unset($validado['imagem']);
@@ -121,13 +116,7 @@ class PlantaController extends Controller
         ]);
 
         if ($request->hasFile('imagem')) {
-            try {
-                $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
-            } catch (\RuntimeException $e) {
-                return back()->withErrors(['imagem' => $e->getMessage()])
-                    ->withInput();
-            }
-
+            $imagemUrl = $this->cloudinary->upload($request->file('imagem'));
             $validado['imagem_url'] = $imagemUrl;
         }
 

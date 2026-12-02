@@ -16,13 +16,6 @@
     </head>
     <body class="font-sans text-gray-800 antialiased min-h-screen bg-green-50">
         <div class="min-h-screen flex flex-col items-center pt-10 sm:pt-20 px-4">
-            <!-- Logo -->
-            <div class="mb-8">
-                <a href="{{ route('plantas.index') }}" class="inline-block">
-                    <x-application-logo class="w-20 h-20 fill-current text-green-600 mx-auto" />
-                </a>
-            </div>
-
             <!-- Card -->
             <div class="w-full max-w-md bg-white rounded-xl shadow-sm ring-1 ring-green-100 p-6 sm:p-8">
                 @isset($slot)

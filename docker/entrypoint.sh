@@ -4,9 +4,6 @@ set -e
 # Run database migrations
 php artisan migrate --force
 
-# Run database seeders (safe to run multiple times)
-php artisan db:seed --force
-
 # Create storage link for local images (ignore if already exists)
 php artisan storage:link 2>/dev/null || true
 

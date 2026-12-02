@@ -5,7 +5,9 @@
         <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
             <a href="{{ route('plantas.index') }}" class="text-green-700 hover:text-green-900">Plantas</a>
             <a href="{{ route('categorias.index') }}" class="text-green-700 hover:text-green-900">Categorias</a>
-            <a href="{{ route('contacto') }}" class="text-green-700 hover:text-green-900">Contacto</a>
+            @unless(auth()->check() && auth()->user()->is_admin)
+                <a href="{{ route('contacto') }}" class="text-green-700 hover:text-green-900">Contacto</a>
+            @endunless
 
             @auth
                 @if (Auth::user()->is_admin)

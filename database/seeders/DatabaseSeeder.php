@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,15 +21,16 @@ class DatabaseSeeder extends Seeder
             PlantaSeeder::class,
         ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-        User::factory()->create([
-            'name' => 'Administrador',
-            'email' => 'admin@lojadeplantas.pt',
-            'is_admin' => true,
-        ]);
+        // Create admin user directly (without factory - avoids Faker dependency in production)
+        User::firstOrCreate(
+            ['email' => 'admin@lojadeplantas.pt'],
+            [
+                'name' => 'Administrador',
+                'email' => 'admin@lojadeplantas.pt',
+                'password' => Hash::make('password'),
+                'is_admin' => true,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

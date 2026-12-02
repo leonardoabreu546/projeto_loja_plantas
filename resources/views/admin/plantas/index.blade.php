@@ -75,7 +75,9 @@
         </table>
     </div>
 
-    {{ $plantas->links() }}
+    <div class="mt-6">
+        {{ $plantas->links() }}
+    </div>
 
     @if (session('criada') || session('atualizada') || session('eliminada'))
         <script>

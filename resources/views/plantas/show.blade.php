@@ -12,7 +12,7 @@
             <p class="mt-2 italic text-gray-500">{{ $planta->nome_cientifico }}</p>
             <p class="mt-6 leading-7 text-gray-700">{{ $planta->descricao }}</p>
             <p class="mt-6 text-2xl font-bold text-green-800">{{ number_format((float) $planta->preco, 2, ',', '.') }} €</p>
-            <p class="mt-2 text-sm text-gray-600">Stock disponível: {{ $planta->stock }}</p>
+            <p class="mt-2 text-sm text-gray-600">Stock disponível: <span id="stock-value">{{ $planta->stock }}</span></p>
 
             @unless(auth()->check() && auth()->user()->is_admin)
                 <div class="mt-6 flex gap-4">
@@ -65,6 +65,9 @@
                 .then(data => {
                     if (data.sucesso) {
                         showToast(data.mensagem || mensagem, 'success');
+                        if (action === 'comprar') {
+                            updateStockDisplay(-1);
+                        }
                     } else {
                         showToast(data.mensagem || 'Erro ao processar', 'error');
                     }
@@ -76,6 +79,23 @@
                 });
             });
         });
+
+        function updateStockDisplay(delta) {
+            const stockEl = document.getElementById('stock-value');
+            if (!stockEl) return;
+            let stock = parseInt(stockEl.innerText, 10);
+            stock += delta;
+            stockEl.innerText = stock;
+
+            // Desativar botões se stock <= 0
+            if (stock <= 0) {
+                document.querySelectorAll('[data-action]').forEach(function (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    btn.innerText = 'Esgotado';
+                });
+            }
+        }
 
         function showToast(msg, type) {
             const toast = document.createElement('div');

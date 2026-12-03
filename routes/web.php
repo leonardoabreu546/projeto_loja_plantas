@@ -19,19 +19,31 @@ Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto')
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
 
 // Comprar / Carrinho (AJAX - sem redirect, retorna JSON)
-Route::post('/comprar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
-    if ($request->expectsJson()) {
-        return response()->json(['sucesso' => true, 'mensagem' => 'Compra efetuada com sucesso!']);
-    }
-    return back()->with('sucesso', 'Compra efetuada com sucesso!');
-})->name('comprar');
+Route::middleware('auth')->group(function () {
+    Route::post('/comprar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
+        if ($planta->stock <= 0) {
+            $msg = 'Produto esgotado.';
+            if ($request->expectsJson()) {
+                return response()->json(['sucesso' => false, 'mensagem' => $msg], 400);
+            }
+            return back()->with('erro', $msg);
+        }
 
-Route::post('/carrinho/adicionar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
-    if ($request->expectsJson()) {
-        return response()->json(['sucesso' => true, 'mensagem' => 'Pedido adicionado ao carrinho!']);
-    }
-    return back()->with('sucesso', 'Pedido adicionado ao carrinho!');
-})->name('carrinho.adicionar');
+        $planta->decrement('stock');
+
+        if ($request->expectsJson()) {
+            return response()->json(['sucesso' => true, 'mensagem' => 'Compra efetuada com sucesso!']);
+        }
+        return back()->with('sucesso', 'Compra efetuada com sucesso!');
+    })->name('comprar');
+
+    Route::post('/carrinho/adicionar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
+        if ($request->expectsJson()) {
+            return response()->json(['sucesso' => true, 'mensagem' => 'Pedido adicionado ao carrinho!']);
+        }
+        return back()->with('sucesso', 'Pedido adicionado ao carrinho!');
+    })->name('carrinho.adicionar');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

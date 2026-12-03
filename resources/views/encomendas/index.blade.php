@@ -32,7 +32,6 @@
                         <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-green-700">Itens</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-green-700">Total</th>
                         <th class="px-6 py-3 text-center text-xs font-semibold uppercase tracking-wide text-green-700">Estado</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-green-700">Ações</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-green-100">
@@ -60,9 +59,6 @@
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $statusClass }}">
                                     {{ ucfirst($encomenda->status) }}
                                 </span>
-                            </td>
-                            <td class="px-6 py-4 align-middle whitespace-nowrap text-right">
-                                <a href="#" class="text-sm font-semibold text-green-700 hover:text-green-900">Ver detalhes</a>
                             </td>
                         </tr>
                     @endforeach

@@ -7,6 +7,27 @@
         <p class="mt-2 text-gray-600">Escolha uma planta para trazer mais vida ao seu espaço.</p>
     </div>
 
+    @if ($destaque)
+        <div class="mb-8">
+            <h2 class="text-xl font-bold text-green-800 mb-4">Destaque da semana</h2>
+            <article class="rounded-xl bg-white shadow-sm ring-1 ring-green-100 overflow-hidden">
+                <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <p class="text-sm font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
+                    <h3 class="mt-1 text-xl font-bold text-green-950">{{ $destaque->nome }}</h3>
+                    <p class="mt-2 text-sm text-gray-600">{{ $destaque->descricao }}</p>
+                    <div class="mt-4 flex items-center justify-between">
+                        <p class="text-2xl font-bold text-green-800">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</p>
+                        <a href="{{ route('plantas.show', $destaque) }}"
+                           class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 transition-colors">
+                            Ver detalhes
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    @endif
+
     <form method="GET" action="{{ route('plantas.index') }}" class="mb-8 grid gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-green-100 md:grid-cols-4">
         <div class="md:col-span-2">
             <label for="pesquisa" class="text-sm font-medium text-gray-700">Pesquisar</label>

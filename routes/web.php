@@ -32,6 +32,18 @@ Route::post('/comprar/{planta}', function (\Illuminate\Http\Request $request, $p
 
     $planta->decrement('stock');
 
+    // Criar encomenda
+    $encomenda = \App\Models\Encomenda::create([
+        'user_id' => auth()->id(),
+        'total' => $planta->preco,
+        'status' => 'confirmada',
+    ]);
+
+    $encomenda->plantas()->attach($planta->id, [
+        'quantidade' => 1,
+        'preco_unitario' => $planta->preco,
+    ]);
+
     return response()->json(['sucesso' => true, 'mensagem' => 'Compra efetuada com sucesso!']);
 })->name('comprar');
 
@@ -51,6 +63,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/minhas-encomendas', function () {
+        $encomendas = auth()->user()->encomendas()->with('plantas')->latest()->paginate(10);
+        return view('encomendas.index', compact('encomendas'));
+    })->name('minhas-encomendas');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

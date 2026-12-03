@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Planta extends Model
 {
@@ -28,5 +29,12 @@ class Planta extends Model
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class);
+    }
+
+    public function encomendas(): BelongsToMany
+    {
+        return $this->belongsToMany(Encomenda::class, 'encomenda_planta')
+            ->withPivot('quantidade', 'preco_unitario')
+            ->withTimestamps();
     }
 }

@@ -15,21 +15,14 @@
             <p class="mt-2 text-sm text-gray-600">Stock disponível: <span id="stock-value">{{ $planta->stock }}</span></p>
 
             @unless(auth()->check() && auth()->user()->is_admin)
-                <div class="mt-6 flex gap-4">
-                    <button type="button"
-                            data-action="comprar"
-                            data-planta-id="{{ $planta->id }}"
-                            class="flex-1 rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
-                        Comprar
-                    </button>
-                    @if ($planta->stock > 1)
-                        <button type="button"
-                                data-action="carrinho"
-                                data-planta-id="{{ $planta->id }}"
-                                class="flex-1 rounded-lg border-2 border-green-700 py-3 px-6 text-center font-semibold text-green-700 hover:bg-green-50 transition-colors">
-                            Adicionar ao carrinho
+                <div class="mt-6">
+                    <form method="POST" action="{{ route('comprar', $planta) }}" class="w-full">
+                        @csrf
+                        <button type="submit"
+                                class="w-full rounded-lg bg-green-700 py-3 px-6 text-center font-semibold text-white hover:bg-green-800 transition-colors">
+                            Comprar
                         </button>
-                    @endif
+                    </form>
                 </div>
             @endunless
         </div>

@@ -19,10 +19,12 @@ Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto')
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
 
 // Comprar / Carrinho (AJAX - sem redirect, retorna JSON)
-Route::post('/comprar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
+Route::post('/comprar/{planta}', function (\Illuminate\Http\Request $request, $planta) {
     if (!auth()->check()) {
         return response()->json(['sucesso' => false, 'mensagem' => 'Tem de iniciar sessão para comprar.'], 401);
     }
+
+    $planta = \App\Models\Planta::findOrFail($planta);
 
     if ($planta->stock <= 0) {
         return response()->json(['sucesso' => false, 'mensagem' => 'Produto esgotado.'], 400);
@@ -33,7 +35,7 @@ Route::post('/comprar/{planta}', function (\App\Models\Planta $planta, \Illumina
     return response()->json(['sucesso' => true, 'mensagem' => 'Compra efetuada com sucesso!']);
 })->name('comprar');
 
-Route::post('/carrinho/adicionar/{planta}', function (\App\Models\Planta $planta, \Illuminate\Http\Request $request) {
+Route::post('/carrinho/adicionar/{planta}', function (\Illuminate\Http\Request $request, $planta) {
     if (!auth()->check()) {
         return response()->json(['sucesso' => false, 'mensagem' => 'Tem de iniciar sessão para adicionar ao carrinho.'], 401);
     }

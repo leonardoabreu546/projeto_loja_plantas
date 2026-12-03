@@ -52,9 +52,8 @@ class PlantaController extends Controller
     public function show(Planta $planta): View
     {
         $planta->load('categoria');
-        $destaque = Planta::inRandomOrder()->first();
 
-        return view('plantas.show', compact('planta', 'destaque'));
+        return view('plantas.show', compact('planta'));
     }
 
     public function adminIndex(): View

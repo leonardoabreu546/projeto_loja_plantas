@@ -10,7 +10,13 @@
     @if ($destaque)
         <div class="mb-8">
             <h2 class="text-xl font-bold text-green-800 mb-4">Destaque da semana</h2>
-            <article class="rounded-xl bg-white shadow-sm ring-1 ring-green-100 overflow-hidden">
+            <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative">
+                <!-- Badge "DESTAQUE" -->
+                <div class="absolute top-4 right-4 z-10">
+                    <span class="bg-green-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+                        Destaque
+                    </span>
+                </div>
                 <div class="bg-green-50">
                     <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 object-contain">
                 </div>
@@ -21,7 +27,7 @@
                     <div class="mt-4 flex items-center justify-between">
                         <p class="text-2xl font-bold text-green-800">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</p>
                         <a href="{{ route('plantas.show', $destaque) }}"
-                           class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 transition-colors">
+                           class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 transition-colors shadow-md hover:shadow-lg">
                             Ver detalhes
                         </a>
                     </div>

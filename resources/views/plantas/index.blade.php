@@ -11,7 +11,9 @@
         <div class="mb-8">
             <h2 class="text-xl font-bold text-green-800 mb-4">Destaque da semana</h2>
             <article class="rounded-xl bg-white shadow-sm ring-1 ring-green-100 overflow-hidden">
-                <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 object-contain bg-green-50">
+                <div class="bg-green-50">
+                    <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 object-contain">
+                </div>
                 <div class="p-5">
                     <p class="text-sm font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
                     <h3 class="mt-1 text-xl font-bold text-green-950">{{ $destaque->nome }}</h3>

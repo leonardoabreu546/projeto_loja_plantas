@@ -10,7 +10,7 @@
     @if ($destaque)
         <div class="mb-8">
             <h2 class="text-xl font-bold text-green-800 mb-4">Destaque</h2>
-            <article class="rounded-xl bg-white shadow-sm ring-1 ring-green-100 overflow-hidden group">
+            <article class="rounded-xl bg-white shadow-sm ring-1 ring-green-100 overflow-hidden group relative">
                 <!-- Badge "DESTAQUE" -->
                 <div class="absolute top-4 right-4 z-10">
                     <span class="bg-green-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">

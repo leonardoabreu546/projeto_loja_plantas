@@ -32,46 +32,42 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('[data-action]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                const action = this.dataset.action;
-                const plantaId = this.dataset.plantaId;
-                const url = action === 'comprar'
-                    ? '/comprar/' + plantaId
-                    : '/carrinho/adicionar/' + plantaId;
-                const mensagem = action === 'comprar'
-                    ? 'Compra efetuada com sucesso!'
-                    : 'Pedido adicionado ao carrinho!';
+        // Formulário de compra (AJAX para atualizar stock sem reload)
+        const formComprar = document.querySelector('form[action*="/comprar/"]');
+        if (formComprar) {
+            formComprar.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const form = this;
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                btn.disabled = true;
+                btn.innerText = 'A processar...';
 
-                this.disabled = true;
-                this.innerText = 'A processar...';
-
-                fetch(url, {
+                fetch(form.action, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                         'Accept': 'application/json'
-                    }
+                    },
+                    body: new FormData(form)
                 })
                 .then(response => response.json())
                 .then(data => {
                     if (data.sucesso) {
-                        showToast(data.mensagem || mensagem, 'success');
-                        if (action === 'comprar') {
-                            updateStockDisplay(-1);
-                        }
+                        showToast(data.mensagem || 'Compra efetuada com sucesso!', 'success');
+                        updateStockDisplay(-1);
                     } else {
                         showToast(data.mensagem || 'Erro ao processar', 'error');
                     }
                 })
                 .catch(() => showToast('Erro de ligação', 'error'))
                 .finally(() => {
-                    this.disabled = false;
-                    this.innerText = action === 'comprar' ? 'Comprar' : 'Adicionar ao carrinho';
+                    btn.disabled = false;
+                    btn.innerText = originalText;
                 });
             });
-        });
+        }
 
         function updateStockDisplay(delta) {
             const stockEl = document.getElementById('stock-value');
@@ -80,13 +76,14 @@
             stock += delta;
             stockEl.innerText = stock;
 
-            // Desativar botões se stock <= 0
+            // Desativar botão se stock <= 0
             if (stock <= 0) {
-                document.querySelectorAll('[data-action]').forEach(function (btn) {
+                const btn = document.querySelector('form[action*="/comprar/"] button[type="submit"]');
+                if (btn) {
                     btn.disabled = true;
                     btn.classList.add('opacity-50', 'cursor-not-allowed');
                     btn.innerText = 'Esgotado';
-                });
+                }
             }
         }
 

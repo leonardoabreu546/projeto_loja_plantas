@@ -10,7 +10,7 @@
     @if ($destaque)
         <div class="mb-8">
             <h2 class="text-xl font-bold text-green-800 mb-4">Destaque</h2>
-            <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative h-96 md:h-80 flex flex-col md:flex-row">
+            <article class="rounded-xl bg-white shadow-lg overflow-hidden relative h-72 md:h-64 flex flex-col md:flex-row">
                 <!-- Badge "DESTAQUE" -->
                 <div class="absolute top-4 right-4 z-10">
                     <span class="bg-green-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
@@ -18,9 +18,9 @@
                     </span>
                 </div>
                 <!-- Imagem à esquerda (clicável) - altura fixa -->
-                <div class="relative bg-white w-full md:w-64 md:flex-shrink-0 h-full md:h-full">
+                <div class="relative bg-white w-full md:w-64 md:flex-shrink-0 md:h-full">
                     <a href="{{ route('plantas.show', $destaque) }}" class="block h-full">
-                        <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-full object-contain transition-transform duration-300 hover:scale-102">
+                        <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-48 md:h-full object-contain transition-transform duration-300 hover:scale-102">
                     </a>
                 </div>
                 <!-- Informação à direita - preenche espaço restante -->

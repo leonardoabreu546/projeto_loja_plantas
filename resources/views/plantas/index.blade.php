@@ -17,15 +17,19 @@
                         Destaque
                     </span>
                 </div>
-                <!-- Imagem à esquerda -->
+                <!-- Imagem à esquerda (clicável) -->
                 <div class="relative bg-green-50 w-full md:w-64 md:flex-shrink-0">
-                    <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 md:h-full object-contain">
+                    <a href="{{ route('plantas.show', $destaque) }}" class="block">
+                        <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 md:h-full object-contain transition-transform duration-300 hover:scale-102">
+                    </a>
                 </div>
                 <!-- Informação à direita -->
                 <div class="p-5 flex flex-col justify-between w-full md:flex-1">
                     <div>
                         <p class="text-sm font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
-                        <h3 class="mt-1 text-xl font-bold text-green-950">{{ $destaque->nome }}</h3>
+                        <a href="{{ route('plantas.show', $destaque) }}" class="block">
+                            <h3 class="mt-1 text-xl font-bold text-green-950 hover:text-green-700 transition-colors">{{ $destaque->nome }}</h3>
+                        </a>
                         <p class="mt-2 text-sm text-gray-600">{{ $destaque->descricao }}</p>
                     </div>
                     <div class="mt-4 flex items-center justify-between">
@@ -78,11 +82,15 @@
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         @forelse ($plantas as $planta)
-            <article class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-green-100">
-                <img src="{{ $planta->imagem_url }}" alt="{{ $planta->nome }}" class="h-44 w-full object-cover">
+            <article class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-green-100 group">
+                <a href="{{ route('plantas.show', $planta) }}" class="block">
+                    <img src="{{ $planta->imagem_url }}" alt="{{ $planta->nome }}" class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                </a>
                 <div class="p-5">
                     <p class="text-xs font-semibold uppercase tracking-wide text-green-600">{{ $planta->categoria->nome }}</p>
-                    <h2 class="mt-2 text-lg font-semibold text-gray-900">{{ $planta->nome }}</h2>
+                    <a href="{{ route('plantas.show', $planta) }}" class="block">
+                        <h2 class="mt-2 text-lg font-semibold text-gray-900 hover:text-green-700 transition-colors">{{ $planta->nome }}</h2>
+                    </a>
                     <p class="mt-2 text-sm text-gray-600">{{ $planta->descricao }}</p>
                     <p class="mt-4 font-bold text-green-800">{{ number_format((float) $planta->preco, 2, ',', '.') }} €</p>
                     <a href="{{ route('plantas.show', $planta) }}" class="mt-4 inline-block text-sm font-semibold text-green-700 hover:text-green-900">

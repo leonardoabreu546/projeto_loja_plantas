@@ -17,21 +17,28 @@
                         Destaque
                     </span>
                 </div>
-                <!-- Imagem (clicável) - igual aos cards da grid -->
-                <a href="{{ route('plantas.show', $destaque) }}" class="block">
-                    <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105">
-                </a>
-                <!-- Informação -->
-                <div class="p-5">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
-                    <a href="{{ route('plantas.show', $destaque) }}" class="block">
-                        <h2 class="mt-2 text-lg font-semibold text-gray-900 hover:text-green-700 transition-colors">{{ $destaque->nome }}</h2>
-                    </a>
-                    <p class="mt-2 text-sm text-gray-600">{{ $destaque->descricao }}</p>
-                    <p class="mt-4 font-bold text-green-800">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</p>
-                    <a href="{{ route('plantas.show', $destaque) }}" class="mt-4 inline-block text-sm font-semibold text-green-700 hover:text-green-900">
-                        Ver detalhes →
-                    </a>
+                <!-- Layout horizontal: imagem à esquerda, info à direita (igual à grid) -->
+                <div class="flex h-44">
+                    <!-- Imagem à esquerda (clicável) - igual à grid -->
+                    <div class="relative w-full md:w-64 md:flex-shrink-0 h-44 flex-shrink-0">
+                        <a href="{{ route('plantas.show', $destaque) }}" class="block h-full group">
+                            <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105">
+                        </a>
+                    </div>
+                    <!-- Informação à direita -->
+                    <div class="p-5 flex flex-col justify-between w-full flex-1">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
+                            <h3 class="mt-2 text-lg font-semibold text-gray-900">{{ $destaque->nome }}</h3>
+                            <p class="mt-2 text-sm text-gray-600 line-clamp-2">{{ $destaque->descricao }}</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <p class="text-xl font-bold text-green-800">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</p>
+                            <a href="{{ route('plantas.show', $destaque) }}"
+                               class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 transition-colors shadow-md hover:shadow-lg">
+                                Ver detalhes
+                            </a>
+                        </div>
                 </div>
             </article>
         </div>

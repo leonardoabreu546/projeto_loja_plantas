@@ -9,7 +9,7 @@
 
     @if ($destaque)
         <div class="mb-8">
-            <h2 class="text-xl font-bold text-green-800 mb-4">Destaque da semana</h2>
+            <h2 class="text-xl font-bold text-green-800 mb-4">Destaque</h2>
             <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative flex flex-col md:flex-row">
                 <!-- Badge "DESTAQUE" -->
                 <div class="absolute top-4 right-4 z-10">

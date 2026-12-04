@@ -10,20 +10,24 @@
     @if ($destaque)
         <div class="mb-8">
             <h2 class="text-xl font-bold text-green-800 mb-4">Destaque da semana</h2>
-            <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative">
+            <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative flex flex-col md:flex-row">
                 <!-- Badge "DESTAQUE" -->
                 <div class="absolute top-4 right-4 z-10">
                     <span class="bg-green-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
                         Destaque
                     </span>
                 </div>
-                <div class="bg-green-50">
-                    <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 object-contain">
+                <!-- Imagem à esquerda -->
+                <div class="relative bg-green-50 w-full md:w-64 md:flex-shrink-0">
+                    <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 md:h-full object-contain">
                 </div>
-                <div class="p-5">
-                    <p class="text-sm font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
-                    <h3 class="mt-1 text-xl font-bold text-green-950">{{ $destaque->nome }}</h3>
-                    <p class="mt-2 text-sm text-gray-600">{{ $destaque->descricao }}</p>
+                <!-- Informação à direita -->
+                <div class="p-5 flex flex-col justify-between w-full md:flex-1">
+                    <div>
+                        <p class="text-sm font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
+                        <h3 class="mt-1 text-xl font-bold text-green-950">{{ $destaque->nome }}</h3>
+                        <p class="mt-2 text-sm text-gray-600">{{ $destaque->descricao }}</p>
+                    </div>
                     <div class="mt-4 flex items-center justify-between">
                         <p class="text-2xl font-bold text-green-800">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</p>
                         <a href="{{ route('plantas.show', $destaque) }}"

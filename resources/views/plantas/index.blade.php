@@ -18,7 +18,7 @@
                     </span>
                 </div>
                 <!-- Imagem à esquerda (clicável) - altura fixa -->
-                <div class="relative bg-green-50 w-full md:w-64 md:flex-shrink-0 h-full md:h-full">
+                <div class="relative bg-white w-full md:w-64 md:flex-shrink-0 h-full md:h-full">
                     <a href="{{ route('plantas.show', $destaque) }}" class="block h-full">
                         <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-full object-contain transition-transform duration-300 hover:scale-102">
                     </a>

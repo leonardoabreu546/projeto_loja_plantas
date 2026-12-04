@@ -10,32 +10,32 @@
     @if ($destaque)
         <div class="mb-8">
             <h2 class="text-xl font-bold text-green-800 mb-4">Destaque</h2>
-            <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative flex flex-col md:flex-row">
+            <article class="rounded-xl bg-white shadow-lg border-2 border-green-400 ring-2 ring-green-200 overflow-hidden relative h-96 md:h-80 flex flex-col md:flex-row">
                 <!-- Badge "DESTAQUE" -->
                 <div class="absolute top-4 right-4 z-10">
                     <span class="bg-green-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
                         Destaque
                     </span>
                 </div>
-                <!-- Imagem à esquerda (clicável) -->
-                <div class="relative bg-green-50 w-full md:w-64 md:flex-shrink-0">
-                    <a href="{{ route('plantas.show', $destaque) }}" class="block">
-                        <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-72 md:h-full object-contain transition-transform duration-300 hover:scale-102">
+                <!-- Imagem à esquerda (clicável) - altura fixa -->
+                <div class="relative bg-green-50 w-full md:w-64 md:flex-shrink-0 h-full md:h-full">
+                    <a href="{{ route('plantas.show', $destaque) }}" class="block h-full">
+                        <img src="{{ $destaque->imagem_url }}" alt="{{ $destaque->nome }}" class="w-full h-full object-contain transition-transform duration-300 hover:scale-102">
                     </a>
                 </div>
-                <!-- Informação à direita -->
-                <div class="p-5 flex flex-col justify-between w-full md:flex-1">
-                    <div>
+                <!-- Informação à direita - preenche espaço restante -->
+                <div class="p-5 flex flex-col justify-between w-full md:flex-1 h-full overflow-hidden">
+                    <div class="overflow-hidden">
                         <p class="text-sm font-semibold uppercase tracking-wide text-green-600">{{ $destaque->categoria->nome }}</p>
                         <a href="{{ route('plantas.show', $destaque) }}" class="block">
-                            <h3 class="mt-1 text-xl font-bold text-green-950 hover:text-green-700 transition-colors">{{ $destaque->nome }}</h3>
+                            <h3 class="mt-1 text-xl font-bold text-green-950 hover:text-green-700 transition-colors truncate">{{ $destaque->nome }}</h3>
                         </a>
-                        <p class="mt-2 text-sm text-gray-600">{{ $destaque->descricao }}</p>
+                        <p class="mt-2 text-sm text-gray-600 line-clamp-3">{{ $destaque->descricao }}</p>
                     </div>
-                    <div class="mt-4 flex items-center justify-between">
+                    <div class="mt-4 flex items-center justify-between flex-shrink-0">
                         <p class="text-2xl font-bold text-green-800">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</p>
                         <a href="{{ route('plantas.show', $destaque) }}"
-                           class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 transition-colors shadow-md hover:shadow-lg">
+                           class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 transition-colors shadow-md hover:shadow-lg flex-shrink-0">
                             Ver detalhes
                         </a>
                     </div>
